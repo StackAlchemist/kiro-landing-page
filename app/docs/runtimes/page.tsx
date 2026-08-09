@@ -17,15 +17,15 @@ export default function RuntimesPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <DocsCard title="Node.js" badge="TypeScript">
+        <DocsCard title="Node.js" badges={["TypeScript"]}>
           The default choice for JavaScript and TypeScript teams. Pairs with
           Express, Fastify, or NestJS.
         </DocsCard>
-        <DocsCard title="Python" badge="3.9+">
+        <DocsCard title="Python" badges={["3.9+"]}>
           Ideal for data-heavy or ML-adjacent APIs. Pairs with FastAPI or
           Flask.
         </DocsCard>
-        <DocsCard title="Go" badge="1.21+">
+        <DocsCard title="Go" badges={["1.21+"]}>
           For teams that want a compiled, low-overhead service. Pairs with
           Gin.
         </DocsCard>
