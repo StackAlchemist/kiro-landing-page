@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Terminal as TerminalIcon, Github } from "lucide-react";
 
@@ -13,6 +14,7 @@ const LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -20,6 +22,17 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Detect docs page, including /docs and subroutes
+  const isDocsPage = pathname.startsWith("/docs");
+
+  // Links to show in the navbar depending on page
+  const navLinks = isDocsPage
+    ? [
+        { label: "Docs", href: "/docs" },
+        { label: "Back to Home", href: "/" },
+      ]
+    : LINKS;
 
   return (
     <motion.header
@@ -33,7 +46,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="section flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center gap-2 font-semibold tracking-tight">
+        <a href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-blue to-purple text-background">
             <TerminalIcon size={15} strokeWidth={2.5} />
           </span>
@@ -41,34 +54,44 @@ export default function Navbar() {
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === "/" ? pathname === link.href : pathname.startsWith(link.href);
+
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`text-sm transition-colors hover:text-foreground ${
+                  isActive ? "text-foreground font-semibold" : "text-muted"
+                }`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </div>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="https://github.com/StackAlchemist/kiro"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground sm:flex"
-          >
-            <Github size={16} />
-            GitHub
-          </a>
-          <a
-            href="#get-started"
-            className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:scale-[1.03] active:scale-[0.98]"
-          >
-            Get Started
-          </a>
-        </div>
+        {!isDocsPage && (
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/StackAlchemist/kiro"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground sm:flex"
+            >
+              <Github size={16} />
+              GitHub
+            </a>
+            <a
+              href="#get-started"
+              className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            >
+              Get Started
+            </a>
+          </div>
+        )}
       </nav>
     </motion.header>
   );

@@ -37,7 +37,7 @@ const copyCommand = async () => {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-muted"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-purple-soft" />
-            v1.0 — open source CLI
+            v1.0.2 — open source CLI
           </motion.span>
 
           <motion.h1
